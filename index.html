@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Let's Get Tipsy</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<title>Tipsy Wheel</title>
 
 <style>
 
@@ -17,159 +15,180 @@
 }
 
 body{
-    background:#1a1027;
-    color:white;
+
     min-height:100vh;
-    padding:15px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+    url("download (11).jfif");
+
+    background-size:cover;
+    background-position:center;
+
     font-family:Arial, Helvetica, sans-serif;
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
     overflow-x:hidden;
 }
 
-h1{
-    text-align:center;
-    font-size:3rem;
-    margin-bottom:20px;
-    letter-spacing:4px;
-}
-
 .container{
+
+    width:100%;
+    max-width:1300px;
+
     display:flex;
-    gap:20px;
+    justify-content:center;
+    align-items:center;
+
+    gap:30px;
     flex-wrap:wrap;
-    justify-content:center;
-    align-items:flex-start;
 }
 
-.board-wrapper{
-    position:relative;
-    width:100%;
-    max-width:900px;
-}
+/* TITLE */
 
-.board{
-    width:100%;
-    aspect-ratio:1/1;
+.title{
 
-    display:grid;
-    grid-template-columns:repeat(10,1fr);
-    grid-template-rows:repeat(10,1fr);
+    font-size:4rem;
+    font-weight:900;
 
-    border:5px solid white;
-    background:#2b173d;
-}
+    letter-spacing:5px;
 
-.tile{
-    border:2px solid #111;
+    color:white;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    text-align:center;
-
-    font-size:12px;
-    font-weight:bold;
-
-    padding:4px;
-
-    position:relative;
-
-    overflow:hidden;
-
-    color:#2d1b0f;
+    text-transform:uppercase;
 
     text-shadow:
-    0 1px 1px rgba(255,255,255,0.3);
-}
+    0 0 10px #9333ea,
+    0 0 20px #9333ea,
+    0 0 40px #9333ea;
 
-.tile span{
-    z-index:2;
-}
+    -webkit-text-stroke:3px #6b21a8;
 
-.center{
-    grid-column:2/10;
-    grid-row:2/10;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
-
-    background:
-    linear-gradient(
-        rgba(0,0,0,0.35),
-        rgba(0,0,0,0.35)
-    ),
-    url("https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200&auto=format&fit=crop")
-    center/cover no-repeat;
-}
-
-.glass-title{
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    margin-bottom:10px;
 
     text-align:center;
+}
 
-    width:80%;
-    min-height:180px;
+/* WHEEL */
 
-    font-size:5rem;
+.wheel-section{
 
-    font-family:'Pacifico', cursive;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
 
-    color:rgba(255,255,255,0.22);
+.wheel-container{
+    position:relative;
+}
 
-    text-shadow:
-    0 0 10px rgba(255,255,255,0.7),
-    0 0 25px rgba(255,255,255,0.3);
+/* POINTER */
 
-    border:2px solid rgba(255,255,255,0.18);
+.pointer{
 
-    border-radius:30px;
+    width:0;
+    height:0;
 
-    background:rgba(255,255,255,0.06);
+    border-left:25px solid transparent;
+    border-right:25px solid transparent;
+    border-top:45px solid #ffcc00;
+
+    position:absolute;
+
+    top:-8px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:100;
+
+    filter:drop-shadow(0 0 10px gold);
+}
+
+/* CANVAS */
+
+canvas{
+
+    background:rgba(255,255,255,0.05);
+
+    border-radius:50%;
+
+    border:10px solid rgba(255,255,255,0.15);
 
     box-shadow:
-    0 8px 32px rgba(0,0,0,0.35);
-
-    -webkit-text-stroke:
-    1px rgba(255,255,255,0.35);
+    0 0 40px rgba(147,51,234,0.5),
+    0 0 90px rgba(147,51,234,0.25);
 }
 
-.players-panel{
-    width:320px;
+/* PANEL */
+
+.panel{
+
+    width:350px;
     max-width:100%;
 
-    background:#2d1d42;
+    background:rgba(18,18,35,0.95);
 
-    border-radius:20px;
+    border-radius:25px;
 
-    padding:20px;
+    padding:25px;
+
+    border:2px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
 }
 
-.players-panel h2{
-    margin-bottom:15px;
+.panel h2{
+
+    margin-bottom:20px;
+    font-size:2rem;
 }
 
 .controls{
+
     display:flex;
     flex-direction:column;
-    gap:12px;
+    gap:15px;
+}
+
+input,
+select{
+
+    padding:14px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#2b2b45;
+
+    color:white;
+
+    font-size:15px;
+
+    outline:none;
 }
 
 button{
-    padding:12px;
+
+    padding:15px;
+
     border:none;
-    border-radius:12px;
-    font-weight:bold;
+    border-radius:15px;
+
     cursor:pointer;
-    font-size:15px;
-    transition:.2s;
+
+    font-size:16px;
+    font-weight:bold;
+
+    transition:0.25s;
 }
 
 button:hover{
@@ -177,92 +196,65 @@ button:hover{
 }
 
 .primary{
+
     background:#ffcc00;
     color:#111;
 }
 
 .secondary{
-    background:#7c4dff;
+
+    background:#9333ea;
     color:white;
 }
 
-select{
-    padding:12px;
-    border-radius:10px;
-    border:none;
-    font-size:15px;
-}
+/* PLAYERS */
 
-.name-input{
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    margin-top:8px;
-    width:100%;
-    font-size:14px;
-}
-
-.player-list{
+.players{
     margin-top:20px;
 }
 
-.player-card{
-    background:#3a2755;
-    padding:10px;
+.player{
+
+    background:#2d2d50;
+
+    padding:12px;
+
+    border-radius:14px;
+
     margin-bottom:10px;
-    border-radius:12px;
+
+    font-weight:bold;
 }
+
+/* LOG */
 
 .log{
+
     margin-top:20px;
+
     background:#111;
-    padding:15px;
+
     border-radius:15px;
-    height:260px;
+
+    padding:15px;
+
+    height:220px;
+
     overflow-y:auto;
 }
 
 .log p{
     margin-bottom:10px;
-    font-size:14px;
 }
 
-.dice{
-    width:100px;
-    height:100px;
+/* POPUP */
 
-    background:white;
-    color:#111;
+.popup{
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    font-size:3rem;
-
-    border-radius:20px;
-
-    margin:15px auto;
-
-    font-weight:bold;
-}
-
-.pawn{
-    width:16px;
-    height:16px;
-
-    border-radius:50%;
-
-    border:2px solid white;
-
-    position:absolute;
-}
-
-.card-popup{
     position:fixed;
     inset:0;
 
-    background:rgba(0,0,0,0.7);
+    background:rgba(0,0,0,0.75);
 
     display:none;
 
@@ -272,112 +264,154 @@ select{
     z-index:999;
 }
 
-.card-content{
-    width:400px;
+.popup-card{
+
+    width:450px;
     max-width:90%;
 
     background:white;
     color:#111;
 
-    padding:30px;
+    border-radius:25px;
 
-    border-radius:20px;
+    padding:35px;
 
     text-align:center;
 
     animation:pop .3s ease;
 }
 
-.card-content h2{
+.popup-card h2{
+
+    font-size:2.5rem;
+
     margin-bottom:20px;
+
+    color:#9333ea;
 }
 
-.card-content p{
-    font-size:18px;
-    margin-bottom:20px;
+.popup-card p{
+
+    font-size:1.4rem;
+
+    margin-bottom:25px;
 }
 
 @keyframes pop{
+
     from{
         transform:scale(.6);
         opacity:0;
     }
+
     to{
         transform:scale(1);
         opacity:1;
     }
 }
 
-/* MOBILE RESPONSIVE */
+/* RESPONSIVE */
 
-@media(max-width:768px){
-
-    body{
-        padding:10px;
-    }
-
-    h1{
-        font-size:2rem;
-        letter-spacing:2px;
-    }
+@media(max-width:900px){
 
     .container{
+
         flex-direction:column;
+
         align-items:center;
+
+        gap:20px;
     }
 
-    .board-wrapper{
+    .title{
+
+        font-size:2.6rem;
+
+        letter-spacing:3px;
+    }
+
+    canvas{
+
+        width:340px !important;
+        height:340px !important;
+
+        max-width:90vw;
+        max-height:90vw;
+    }
+
+    .panel{
+
         width:100%;
-    }
-
-    .board{
-        width:100%;
-    }
-
-    .tile{
-        font-size:8px;
-        padding:2px;
-    }
-
-    .glass-title{
-        font-size:2.2rem;
-        width:90%;
-        min-height:100px;
-        padding:10px;
-        border-radius:20px;
-    }
-
-    .players-panel{
-        width:100%;
-    }
-
-    .dice{
-        width:80px;
-        height:80px;
-        font-size:2.2rem;
-    }
-
-    .player-card{
-        font-size:14px;
-    }
-
-    .log{
-        height:180px;
+        max-width:500px;
     }
 }
 
-@media(max-width:480px){
+@media(max-width:600px){
 
-    .tile{
-        font-size:6px;
+    body{
+
+        padding:10px;
+
+        align-items:flex-start;
     }
 
-    .glass-title{
-        font-size:1.8rem;
+    .title{
+
+        font-size:2rem;
+
+        letter-spacing:2px;
     }
 
-    h1{
-        font-size:1.7rem;
+    canvas{
+
+        width:88vw !important;
+        height:88vw !important;
+    }
+
+    .pointer{
+
+        border-left:16px solid transparent;
+        border-right:16px solid transparent;
+        border-top:28px solid #ffcc00;
+
+        top:-5px;
+    }
+
+    .panel{
+
+        width:100%;
+
+        padding:18px;
+    }
+
+    input,
+    select,
+    button{
+
+        width:100%;
+    }
+
+    .log{
+
+        height:160px;
+    }
+
+    .popup-card{
+
+        width:95%;
+    }
+}
+
+@media(max-width:380px){
+
+    .title{
+        font-size:1.6rem;
+    }
+
+    canvas{
+
+        width:92vw !important;
+        height:92vw !important;
     }
 }
 
@@ -386,33 +420,35 @@ select{
 
 <body>
 
-<h1>LET'S GET TIPSY</h1>
-
 <div class="container">
 
-<div class="board-wrapper">
+<div class="wheel-section">
 
-<div class="board" id="board">
+<h1 class="title">
+TIPSY WHEEL
+</h1>
 
-<div class="center">
+<div class="wheel-container">
 
-<h2 class="glass-title">
-TIPSY TRAILS
-</h2>
+<div class="pointer"></div>
 
-</div>
-
-</div>
+<canvas id="wheel" width="500" height="500"></canvas>
 
 </div>
 
-<div class="players-panel">
+<button class="primary" onclick="spinWheel()">
+SPIN THE WHEEL
+</button>
+
+</div>
+
+<div class="panel">
 
 <h2>Game Setup</h2>
 
 <div class="controls">
 
-<select id="playerCount" onchange="generateNameInputs()">
+<select id="playerCount" onchange="generateInputs()">
 
 <option value="2">2 Players</option>
 <option value="3">3 Players</option>
@@ -420,26 +456,20 @@ TIPSY TRAILS
 <option value="5">5 Players</option>
 <option value="6">6 Players</option>
 <option value="7">7 Players</option>
+<option value="8">8 Players</option>
+<option value="9">9 Players</option>
 
 </select>
 
-<div id="nameInputs"></div>
+<div id="inputs"></div>
 
-<button class="primary" onclick="startGame()">
-Start Game
-</button>
-
-<div class="dice" id="dice">
-🎲
-</div>
-
-<button class="secondary" onclick="rollDice()">
-Roll Dice
+<button class="secondary" onclick="startGame()">
+START GAME
 </button>
 
 </div>
 
-<div class="player-list" id="playerList"></div>
+<div class="players" id="players"></div>
 
 <div class="log" id="log"></div>
 
@@ -447,175 +477,112 @@ Roll Dice
 
 </div>
 
-<div class="card-popup" id="cardPopup">
+<div class="popup" id="popup">
 
-<div class="card-content">
+<div class="popup-card">
 
-<h2>POWER CARD</h2>
+<h2 id="winnerName"></h2>
 
-<p id="cardText"></p>
+<p id="challengeText"></p>
 
-<button class="primary" onclick="closeCard()">
-Continue
+<button class="primary" onclick="closePopup()">
+CONTINUE
 </button>
 
 </div>
 
 </div>
 
+<!-- SOUNDS -->
+
+<audio id="spinSound" preload="auto">
+<source src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="popupSound" preload="auto">
+<source src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 
-const board = document.getElementById("board");
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
 const log = document.getElementById("log");
-const playerList = document.getElementById("playerList");
-const diceEl = document.getElementById("dice");
 
-const rainbowColors = [
-    "red",
-    "orange",
-    "yellow",
-    "green",
-    "blue",
-    "indigo",
-    "violet"
-];
+const spinSound =
+document.getElementById("spinSound");
 
-const footstepSound = new Audio(
-"https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"
-);
+const popupSound =
+document.getElementById("popupSound");
 
 let players = [];
-let currentPlayer = 0;
-let gameStarted = false;
+let rotation = 0;
+let spinning = false;
 
-const boardActions = [
-    "Take a shot 🍻",
-    "Truth or Dare 😈",
-    "Dance Challenge 💃",
-    "Safe Zone 🛡️",
-    "Everyone drinks 🍺",
-    "Pick a Card 🃏",
-    "Move back 2 spaces ⬅️",
-    "Move forward 3 spaces ➡️",
-    "Choose someone to drink 👀",
-    "Swap seats 🔄",
-    "Sing a song 🎤",
-    "Staring contest 👁️",
-    "Finish your drink 🥤",
-    "Mystery Shot ☠️",
-    "Boys drink ♂️",
-    "Girls drink ♀️",
-    "Skip next turn ⏭️",
-    "Pick a Card 🃏"
+const colors = [
+
+"#ff4d6d",
+"#ff9e00",
+"#ffd60a",
+"#70e000",
+"#00bbf9",
+"#8338ec",
+"#ff006e",
+"#3a86ff",
+"#fb5607"
+
 ];
 
-const powerCards = [
-    "Choose any player to take 2 shots 🍻",
-    "Reverse another player's move by 2 spaces ⬅️",
-    "Skip any player's next turn ⏭️",
-    "Move forward 4 spaces ➡️",
-    "Everyone except you drinks 🍺",
-    "Swap positions with another player 🔄",
-    "Force another player to roll twice 🎲",
-    "Immunity for one round 🛡️",
-    "Send the last player back 3 spaces ⬅️",
-    "Choose two players to drink 🍻",
-    "Teleport to nearest Safe Zone ✨",
-    "Steal another player's turn 😎",
-    "Move any player forward 2 spaces ➡️"
+const challenges = [
+
+"Truth or Dare 😈",
+"Take a shot 🍻",
+"5 Minutes in Heaven 😳",
+"Spin the Bottle 💋",
+"Rock Paper Scissors ✊",
+"Switch seats 🔄",
+"Call your crush 📱",
+"Dance battle 💃",
+"Give a compliment ❤️",
+"Freestyle rap 🎤",
+"Drink if you've lied today 🍺",
+"Pick someone to drink 👀",
+"Show your last text 📲",
+"Sing loudly 🎶",
+"Take 2 shots ☠️",
+"Swap phones for 1 minute 📱",
+"Fake proposal 💍",
+"Roast another player 🔥",
+"Whisper challenge 🤫",
+"Act drunk for 30 seconds 🥴"
+
 ];
 
-let tiles = [];
+generateInputs();
 
-function generateBoard(){
-
-    const positions = [];
-
-    for(let i=0;i<10;i++){
-        positions.push([0,i]);
-    }
-
-    for(let i=1;i<10;i++){
-        positions.push([i,9]);
-    }
-
-    for(let i=8;i>=0;i--){
-        positions.push([9,i]);
-    }
-
-    for(let i=8;i>0;i--){
-        positions.push([i,0]);
-    }
-
-    positions.forEach((pos,index)=>{
-
-        const tile = document.createElement("div");
-
-        tile.classList.add("tile");
-
-        const action =
-        boardActions[index % boardActions.length];
-
-        tile.innerHTML =
-        `<span>${index}<br>${action}</span>`;
-
-        tile.style.background = getRandomColor();
-
-        tile.dataset.index = index;
-
-        tile.style.gridColumn = pos[1] + 1;
-
-        tile.style.gridRow = pos[0] + 1;
-
-        board.appendChild(tile);
-
-        tiles.push(tile);
-    });
-}
-
-function getRandomColor(){
-
-    const colors = [
-        "#ffadad",
-        "#ffd6a5",
-        "#fdffb6",
-        "#caffbf",
-        "#9bf6ff",
-        "#a0c4ff",
-        "#bdb2ff",
-        "#ffc6ff"
-    ];
-
-    return colors[
-    Math.floor(Math.random()*colors.length)
-    ];
-}
-
-generateBoard();
-
-generateNameInputs();
-
-function generateNameInputs(){
-
-    const container =
-    document.getElementById("nameInputs");
-
-    container.innerHTML = "";
+function generateInputs(){
 
     const count =
     parseInt(document.getElementById("playerCount").value);
+
+    const container =
+    document.getElementById("inputs");
+
+    container.innerHTML = "";
 
     for(let i=0;i<count;i++){
 
         const input =
         document.createElement("input");
 
-        input.classList.add("name-input");
+        input.type = "text";
 
         input.placeholder =
-        `Player ${i+1} name or handle`;
+        `Player ${i+1} Name`;
 
-        input.id = `playerName${i}`;
+        input.id =
+        `player${i}`;
 
         container.appendChild(input);
     }
@@ -625,320 +592,245 @@ function startGame(){
 
     players = [];
 
-    currentPlayer = 0;
-
-    gameStarted = true;
-
-    document.querySelectorAll(".pawn")
-    .forEach(p=>p.remove());
-
     const count =
     parseInt(document.getElementById("playerCount").value);
 
     for(let i=0;i<count;i++){
 
-        const pawn =
-        document.createElement("div");
+        const value =
+        document.getElementById(`player${i}`).value.trim();
 
-        pawn.classList.add("pawn");
-
-        pawn.style.background = rainbowColors[i];
-
-        tiles[0].appendChild(pawn);
-
-        players.push({
-
-            name:
-            document.getElementById(`playerName${i}`).value
-            || `Player ${i+1}`,
-
-            position:0,
-
-            color:rainbowColors[i],
-
-            pawn:pawn,
-
-            skip:false
-        });
+        players.push(
+            value || `Player ${i+1}`
+        );
     }
 
-    updatePlayersPanel();
+    updatePlayers();
+
+    drawWheel();
 
     addLog("🎉 Game Started!");
-
-    addLog(`${players[0].name} begins.`);
 }
 
-function updatePlayersPanel(){
+function updatePlayers(){
 
-    playerList.innerHTML = "";
+    const container =
+    document.getElementById("players");
+
+    container.innerHTML = "";
 
     players.forEach((player,index)=>{
 
         const div =
         document.createElement("div");
 
-        div.classList.add("player-card");
+        div.classList.add("player");
 
-        div.innerHTML = `
-        <strong style="color:${player.color}">
-        ${player.name}
-        </strong>
+        div.style.borderLeft =
+        `8px solid ${colors[index]}`;
 
-        <br>
+        div.textContent = player;
 
-        Position: ${player.position}
-
-        ${index === currentPlayer
-        ? "<br>🎯 CURRENT TURN"
-        : ""}
-        `;
-
-        playerList.appendChild(div);
+        container.appendChild(div);
     });
 }
 
-function rollDice(){
+function drawWheel(){
 
-    if(!gameStarted) return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
 
-    const player = players[currentPlayer];
+    if(players.length === 0) return;
 
-    if(player.skip){
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
 
-        addLog(`⏭️ ${player.name} skips this turn.`);
+    const radius = 220;
 
-        player.skip = false;
+    const slice =
+    (Math.PI * 2) / players.length;
 
-        nextPlayer();
+    for(let i=0;i<players.length;i++){
 
-        return;
+        const start =
+        rotation + (i * slice);
+
+        const end =
+        start + slice;
+
+        ctx.beginPath();
+
+        ctx.moveTo(centerX, centerY);
+
+        ctx.arc(
+            centerX,
+            centerY,
+            radius,
+            start,
+            end
+        );
+
+        ctx.fillStyle =
+        colors[i % colors.length];
+
+        ctx.fill();
+
+        ctx.save();
+
+        ctx.translate(centerX, centerY);
+
+        ctx.rotate(start + slice/2);
+
+        ctx.textAlign = "right";
+
+        ctx.fillStyle = "white";
+
+        ctx.font = "bold 20px Arial";
+
+        ctx.fillText(
+            players[i],
+            radius - 20,
+            8
+        );
+
+        ctx.restore();
     }
 
-    const roll =
-    Math.floor(Math.random()*6)+1;
+    ctx.beginPath();
 
-    diceEl.textContent = roll;
-
-    addLog(`🎲 ${player.name} rolled ${roll}`);
-
-    player.position += roll;
-
-    if(player.position >= tiles.length-1){
-
-        player.position = tiles.length-1;
-
-        movePawn(player);
-
-        addLog(`🏆 ${player.name} WINS THE GAME!`);
-
-        alert(`${player.name} wins!`);
-
-        gameStarted = false;
-
-        return;
-    }
-
-    movePawn(player);
-
-    handleTile(player);
-
-    updatePlayersPanel();
-
-    nextPlayer();
-}
-
-function movePawn(player){
-
-    footstepSound.currentTime = 0;
-
-    footstepSound.play();
-
-    tiles[player.position]
-    .appendChild(player.pawn);
-
-    const pawns =
-    tiles[player.position]
-    .querySelectorAll(".pawn");
-
-    pawns.forEach((p,index)=>{
-
-        p.style.left =
-        (5 + index*18) + "px";
-
-        p.style.top = "5px";
-    });
-}
-
-function handleTile(player){
-
-    const action =
-    boardActions[player.position %
-    boardActions.length];
-
-    addLog(
-    `📍 ${player.name} landed on: ${action}`
+    ctx.arc(
+        centerX,
+        centerY,
+        45,
+        0,
+        Math.PI * 2
     );
 
-    if(action.includes("Move back")){
+    ctx.fillStyle = "#111";
 
-        player.position =
-        Math.max(0, player.position - 2);
+    ctx.fill();
 
-        movePawn(player);
+    ctx.fillStyle = "white";
 
-        addLog(
-        `⬅️ ${player.name} moved back 2 spaces`
-        );
-    }
+    ctx.font = "bold 20px Arial";
 
-    if(action.includes("Move forward")){
+    ctx.textAlign = "center";
 
-        player.position =
-        Math.min(35, player.position + 3);
-
-        movePawn(player);
-
-        addLog(
-        `➡️ ${player.name} moved forward 3 spaces`
-        );
-    }
-
-    if(action.includes("Skip")){
-
-        player.skip = true;
-
-        addLog(
-        `⏭️ ${player.name} will skip next turn`
-        );
-    }
-
-    if(action.includes("Pick a Card")){
-
-        drawPowerCard(player);
-    }
+    ctx.fillText(
+        "SPIN",
+        centerX,
+        centerY + 7
+    );
 }
 
-function drawPowerCard(player){
+function spinWheel(){
 
-    const card =
-    powerCards[
-    Math.floor(Math.random()*powerCards.length)
+    if(spinning) return;
+
+    if(players.length < 2){
+
+        alert("Start the game first!");
+
+        return;
+    }
+
+    spinning = true;
+
+    spinSound.currentTime = 0;
+
+    spinSound.play();
+
+    let speed = 0.45;
+
+    const startTime =
+    performance.now();
+
+    function animate(currentTime){
+
+        const elapsed =
+        currentTime - startTime;
+
+        if(elapsed < 3000){
+
+            speed *= 0.998;
+        }
+
+        else if(elapsed < 4000){
+
+            speed *= 0.992;
+        }
+
+        else{
+
+            speed *= 0.985;
+        }
+
+        rotation += speed;
+
+        drawWheel();
+
+        if(elapsed < 6000){
+
+            requestAnimationFrame(animate);
+        }
+
+        else{
+
+            spinSound.pause();
+
+            spinning = false;
+
+            chooseWinner();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+function chooseWinner(){
+
+    const slice =
+    (Math.PI * 2) / players.length;
+
+    const adjustedRotation =
+    (Math.PI * 2 - (rotation % (Math.PI * 2)))
+    % (Math.PI * 2);
+
+    const index =
+    Math.floor(adjustedRotation / slice)
+    % players.length;
+
+    const winner =
+    players[index];
+
+    const challenge =
+    challenges[
+        Math.floor(
+            Math.random() * challenges.length
+        )
     ];
 
-    document.getElementById("cardText")
-    .textContent = card;
+    document.getElementById("winnerName")
+    .textContent = winner;
 
-    document.getElementById("cardPopup")
+    document.getElementById("challengeText")
+    .textContent = challenge;
+
+    document.getElementById("popup")
     .style.display = "flex";
 
+    popupSound.currentTime = 0;
+
+    popupSound.play();
+
     addLog(
-    `🃏 ${player.name} drew a Power Card`
+    `🎯 ${winner} got: ${challenge}`
     );
-
-    applyCardEffect(player, card);
 }
 
-function applyCardEffect(player, card){
+function closePopup(){
 
-    if(card.includes("Move forward 4")){
-
-        player.position =
-        Math.min(35, player.position + 4);
-
-        movePawn(player);
-    }
-
-    if(card.includes("Skip any player's next turn")){
-
-        const target =
-        getRandomOpponent(player);
-
-        if(target){
-
-            target.skip = true;
-
-            addLog(
-            `⏭️ ${target.name} will skip next turn`
-            );
-        }
-    }
-
-    if(card.includes("Reverse another player's move")){
-
-        const target =
-        getRandomOpponent(player);
-
-        if(target){
-
-            target.position =
-            Math.max(0, target.position - 2);
-
-            movePawn(target);
-
-            addLog(
-            `⬅️ ${target.name} moved back 2 spaces`
-            );
-        }
-    }
-
-    if(card.includes("Send the last player back")){
-
-        let last =
-        players.reduce((a,b)=>
-        a.position < b.position ? a : b
-        );
-
-        last.position =
-        Math.max(0, last.position - 3);
-
-        movePawn(last);
-
-        addLog(
-        `⬅️ ${last.name} moved back 3 spaces`
-        );
-    }
-
-    if(card.includes("Move any player forward")){
-
-        const target =
-        getRandomOpponent(player);
-
-        if(target){
-
-            target.position += 2;
-
-            movePawn(target);
-
-            addLog(
-            `➡️ ${target.name} moved forward 2 spaces`
-            );
-        }
-    }
-}
-
-function getRandomOpponent(current){
-
-    const others =
-    players.filter(p=>p !== current);
-
-    if(others.length === 0) return null;
-
-    return others[
-    Math.floor(Math.random()*others.length)
-    ];
-}
-
-function nextPlayer(){
-
-    currentPlayer++;
-
-    if(currentPlayer >= players.length){
-
-        currentPlayer = 0;
-    }
-
-    updatePlayersPanel();
+    document.getElementById("popup")
+    .style.display = "none";
 }
 
 function addLog(message){
@@ -951,11 +843,7 @@ function addLog(message){
     log.prepend(p);
 }
 
-function closeCard(){
-
-    document.getElementById("cardPopup")
-    .style.display = "none";
-}
+drawWheel();
 
 </script>
 
