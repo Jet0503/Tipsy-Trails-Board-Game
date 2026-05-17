@@ -1,2 +1,2 @@
-# Tipsy-Trails-Board-Game
+# Tipsy-Wheel-Game
 18+ Games
